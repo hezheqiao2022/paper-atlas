@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="#english">English</a> · <a href="#中文">中文</a>
+  <a href="#english">English</a> · <a href="#中文">中文</a><br>
+  <a href="TECHNICAL_REPORT.md">Technical Report</a> · <a href="TECHNICAL_REPORT.zh-CN.md">中文技术报告</a>
 </p>
 
 ## English
@@ -11,6 +12,8 @@
 **Paper Atlas** helps you decide which papers to read in depth. Upload a batch of PDFs to see how related papers approach the same problem, where their methods differ, and which paper to read first. Each extracted contribution links to a page number and a quotation you can check in the original PDF.
 
 The library starts empty and grows with each upload. PDFs and analyses stay on your computer. **The server sends extracted text to your configured model provider for analysis.** Choose a provider you trust with your documents. API charges are separate from a ChatGPT subscription.
+
+Read the [technical report](TECHNICAL_REPORT.md) for details on quotation checks, paper grouping, test coverage and model usage.
 
 ### Explore your library
 
@@ -75,6 +78,8 @@ To check a live integration, upload a text-based PDF, compare the cited passages
 **Paper Atlas** 帮你从一批相关论文里挑出值得精读的工作。批量上传 PDF 后，你可以先看哪些论文用相似的方法解决同一个问题，再比较它们的关键差异，决定从哪篇读起。每项提取出的贡献都附有页码和原文摘录，方便回到 PDF 核对。
 
 论文库初始为空，后续上传会追加到同一库中。PDF 和分析结果保存在本机。**分析时，服务端会将提取的论文文字发送给你配置的模型服务商。** 请根据文档的保密要求选择服务商。API 费用与 ChatGPT 订阅分开计算。
+
+[技术报告](TECHNICAL_REPORT.zh-CN.md) 介绍了引文核查、论文分组、测试覆盖范围和模型调用次数的计算方法。
 
 ### 如何使用
 
