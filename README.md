@@ -33,19 +33,19 @@ Use **English / 中文** in the sidebar to switch languages. Your browser rememb
 
 ### Visual walkthrough
 
-These Chinese-language mockups follow ten papers on hallucination detection from the library to a close comparison. The groupings and reading suggestions are illustrative. Select any image to view it at full size.
+These mockups follow ten papers on hallucination detection from the library to a close comparison. The groupings and reading suggestions are illustrative. Select any image to view it at full size.
 
 **01 · Paper library** — Scan each paper’s main contribution and see which PDF pages to check.
 
-[![Ten papers on hallucination detection with research themes, contributions and source pages](docs/demo/01-paper-library.png)](docs/demo/01-paper-library.png)
+[![Ten papers on hallucination detection with research themes, contributions and source pages](docs/demo/01-paper-library.en.png)](docs/demo/01-paper-library.en.png)
 
 **02 · Innovation map** — Explore five research themes. Lines connect papers in the same group without implying a timeline or dependency.
 
-[![Five groups covering consistency, internal signals, evidence verification, supervised RAG detection and evaluation datasets](docs/demo/02-innovation-map.png)](docs/demo/02-innovation-map.png)
+[![Five groups covering consistency, internal signals, evidence verification, supervised RAG detection and evaluation datasets](docs/demo/02-innovation-map.en.png)](docs/demo/02-innovation-map.en.png)
 
 **03 · Comparing related methods** — See how SelfCheckGPT, Semantic Entropy and InterrogateLLM use different signals to detect inconsistency, then decide which paper to read first.
 
-[![Side-by-side comparison of three methods, their limitations and a suggested reading order](docs/demo/03-similar-innovations.png)](docs/demo/03-similar-innovations.png)
+[![Side-by-side comparison of three methods, their limitations and a suggested reading order](docs/demo/03-similar-innovations.en.png)](docs/demo/03-similar-innovations.en.png)
 
 ### Papers in the demo
 
