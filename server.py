@@ -308,6 +308,8 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == '/':
             return self.reply(200, (ROOT / 'dist/index.html').read_bytes(), 'text/html; charset=utf-8')
+        if path == '/paper-atlas.png':
+            return self.reply(200, (ROOT / 'dist/paper-atlas.png').read_bytes(), 'image/png')
         if path == '/api/library':
             return self.reply(200, {'papers': all_papers(), 'overview': state('overview', {'groups': []}),
                                    'overview_status': state('overview_status', {'status': 'empty'}),

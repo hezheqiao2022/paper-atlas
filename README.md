@@ -1,4 +1,6 @@
-# Paper Atlas
+<p align="center">
+  <img src="dist/paper-atlas.png" width="720" alt="Paper Atlas — Read the landscape. Find what matters. 读懂研究全景，找到值得精读的工作。">
+</p>
 
 上传 PDF → 自动阅读全文文字 → 提取带页码证据的创新点 → 与现有论文比较归组 → 生成创新地图和阅读概览。
 
