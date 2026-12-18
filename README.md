@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="#english">English</a> · <a href="#visual-walkthrough">Demo</a> · <a href="#quick-start">Quick start</a> · <a href="#milestones">Milestones</a> · <a href="TECHNICAL_REPORT.pdf">Technical report (PDF)</a><br>
-  <a href="#中文">中文</a> · <a href="#界面示意">界面示意</a> · <a href="#快速开始">快速开始</a> · <a href="#版本演进">版本演进</a> · <a href="TECHNICAL_REPORT.zh-CN.pdf">技术报告（PDF）</a>
+  <a href="#english">English</a> · <a href="#visual-walkthrough">Walkthrough</a> · <a href="#quick-start">Quick start</a> · <a href="#milestones">Milestones</a> · <a href="TECHNICAL_REPORT.pdf">Technical report (PDF)</a><br>
+  <a href="#中文">中文</a> · <a href="#界面导览">界面导览</a> · <a href="#快速开始">快速开始</a> · <a href="#版本演进">版本演进</a> · <a href="TECHNICAL_REPORT.zh-CN.pdf">技术报告（PDF）</a>
 </p>
 
 ## English
@@ -44,7 +44,7 @@ Explore ten papers on hallucination detection, from the library overview to a si
 
 [![Side-by-side comparison of three methods, their limitations and a suggested reading order](docs/demo/03-similar-innovations.en.png)](docs/demo/03-similar-innovations.en.png)
 
-### Papers in the demo
+### Papers on hallucination detection
 
 - SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models
 - Detecting hallucinations in large language models using semantic entropy
@@ -144,7 +144,7 @@ To check a live integration, upload a text-based PDF, compare the cited passages
 
 点击侧栏的 **English / 中文** 即可切换语言，浏览器会记住选择。新上传、重试分析和手动更新概览时会使用当前语言。单纯切换界面不会调用模型，也不会改写已有分析或翻译原文引文。
 
-### 界面示意
+### 界面导览
 
 以 10 篇幻觉检测论文为例，从浏览论文库到对比同组方法。点击图片可查看原图。
 
@@ -160,7 +160,7 @@ To check a live integration, upload a text-based PDF, compare the cited passages
 
 [![三种方法的比较对象、检测信号、主要贡献、局限及建议阅读顺序](docs/demo/03-similar-innovations.png)](docs/demo/03-similar-innovations.png)
 
-### 演示所用论文
+### 幻觉检测相关论文
 
 - SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models
 - Detecting hallucinations in large language models using semantic entropy
