@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="#english">English</a> · <a href="#quick-start">Quick start</a> · <a href="#milestones">Milestones</a> · <a href="TECHNICAL_REPORT.pdf">Technical report (PDF)</a><br>
-  <a href="#中文">中文</a> · <a href="#快速开始">快速开始</a> · <a href="#版本演进">版本演进</a> · <a href="TECHNICAL_REPORT.zh-CN.pdf">技术报告（PDF）</a>
+  <a href="#english">English</a> · <a href="#visual-walkthrough">Demo</a> · <a href="#quick-start">Quick start</a> · <a href="#milestones">Milestones</a> · <a href="TECHNICAL_REPORT.pdf">Technical report (PDF)</a><br>
+  <a href="#中文">中文</a> · <a href="#界面示意">界面示意</a> · <a href="#快速开始">快速开始</a> · <a href="#版本演进">版本演进</a> · <a href="TECHNICAL_REPORT.zh-CN.pdf">技术报告（PDF）</a>
 </p>
 
 ## English
@@ -30,6 +30,35 @@ Start with an empty library and upload PDFs in batches. **Library & jobs** track
 > PDFs and results stay on your computer. Analysis sends extracted text to your configured model provider. Check its data policy before uploading unpublished work. API usage is billed separately from a ChatGPT subscription.
 
 Use **English / 中文** in the sidebar to switch languages. Your browser remembers the setting. New uploads, retries and manual overview refreshes use the selected language. Switching alone makes no model calls and leaves existing results and original quotations unchanged.
+
+### Visual walkthrough
+
+These Chinese-language mockups follow ten papers on hallucination detection from the library to a close comparison. The groupings and reading suggestions are illustrative. Select any image to view it at full size.
+
+**01 · Paper library** — Scan each paper’s main contribution and see which PDF pages to check.
+
+[![Ten papers on hallucination detection with research themes, contributions and source pages](docs/demo/01-paper-library.png)](docs/demo/01-paper-library.png)
+
+**02 · Innovation map** — Explore five research themes. Lines connect papers in the same group without implying a timeline or dependency.
+
+[![Five groups covering consistency, internal signals, evidence verification, supervised RAG detection and evaluation datasets](docs/demo/02-innovation-map.png)](docs/demo/02-innovation-map.png)
+
+**03 · Comparing related methods** — See how SelfCheckGPT, Semantic Entropy and InterrogateLLM use different signals to detect inconsistency, then decide which paper to read first.
+
+[![Side-by-side comparison of three methods, their limitations and a suggested reading order](docs/demo/03-similar-innovations.png)](docs/demo/03-similar-innovations.png)
+
+### Papers in the demo
+
+- SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models
+- Detecting hallucinations in large language models using semantic entropy
+- INSIDE: LLMs’ Internal States Retain the Power of Hallucination Detection
+- LLM-Check: Investigating Detection of Hallucinations in Large Language Models
+- Fine-grained Hallucination Detection and Editing for Language Models
+- Knowledge-Centric Hallucination Detection
+- RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models
+- HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models
+- LettuceDetect: A Hallucination Detection Framework for RAG Applications
+- InterrogateLLM: Zero-Resource Hallucination Detection in LLM-Generated Answers
 
 ### Milestones
 
@@ -120,6 +149,35 @@ To check a live integration, upload a text-based PDF, compare the cited passages
 > PDF 和分析结果保存在本机。分析时，系统会把提取的文字发送给你配置的模型服务商。上传未公开稿件前，请确认服务商的数据使用条款。API 费用与 ChatGPT 订阅分开计算。
 
 点击侧栏的 **English / 中文** 即可切换语言，浏览器会记住选择。新上传、重试分析和手动更新概览时会使用当前语言。单纯切换界面不会调用模型，也不会改写已有分析或翻译原文引文。
+
+### 界面示意
+
+以 10 篇幻觉检测论文为例，从浏览论文库到对比同组方法。图中的分组和阅读建议仅用于演示，并非系统实际运行结果。点击图片可查看原图。
+
+**01 · 论文库**　浏览每篇论文的主要贡献，找到可回查的 PDF 页码。
+
+[![论文库列出 10 篇幻觉检测论文的研究方向、主要贡献和原文页码](docs/demo/01-paper-library.png)](docs/demo/01-paper-library.png)
+
+**02 · 创新地图**　沿着 5 条研究脉络找到相关论文。连线仅表示同组关系，不代表发表顺序或方法依赖。
+
+[![创新地图展示多次生成的一致性、内部状态信号、证据核验、RAG 监督检测和数据集与评测五组研究](docs/demo/02-innovation-map.png)](docs/demo/02-innovation-map.png)
+
+**03 · 相似创新概览**　对比 SelfCheckGPT、Semantic Entropy 和 InterrogateLLM 分别用什么信号判断不一致，再决定先精读哪篇。
+
+[![三种方法的比较对象、检测信号、主要贡献、局限及建议阅读顺序](docs/demo/03-similar-innovations.png)](docs/demo/03-similar-innovations.png)
+
+### 演示所用论文
+
+- SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models
+- Detecting hallucinations in large language models using semantic entropy
+- INSIDE: LLMs’ Internal States Retain the Power of Hallucination Detection
+- LLM-Check: Investigating Detection of Hallucinations in Large Language Models
+- Fine-grained Hallucination Detection and Editing for Language Models
+- Knowledge-Centric Hallucination Detection
+- RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models
+- HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models
+- LettuceDetect: A Hallucination Detection Framework for RAG Applications
+- InterrogateLLM: Zero-Resource Hallucination Detection in LLM-Generated Answers
 
 ### 版本演进
 
