@@ -26,9 +26,6 @@
 
 Start with an empty library and upload PDFs in batches. **Library & jobs** tracks progress, skips duplicate files by SHA-256 and lets you retry failures. Search by topic or mechanism, filter by category, then export the analysis as JSON or the filtered overview as SVG.
 
-> [!IMPORTANT]
-> PDFs and results stay on your computer. Analysis sends extracted text to your configured model provider. Check its data policy before uploading unpublished work. API usage is billed separately from a ChatGPT subscription.
-
 Use **English / 中文** in the sidebar to switch languages. Your browser remembers the setting. New uploads, retries and manual overview refreshes use the selected language. Switching alone makes no model calls and leaves existing results and original quotations unchanged.
 
 ### Visual walkthrough
@@ -144,9 +141,6 @@ To check a live integration, upload a text-based PDF, compare the cited passages
 | 原文能支持这项主张吗？ | **创新点与证据** | 逐条摘录、页码和原始 PDF 链接 |
 
 论文库初始为空，可以分批追加 PDF。系统通过 SHA-256 跳过重复文件。在 **论文库与任务** 中可以查看进度、重试失败任务。按主题或机制搜索、按类别筛选后，可以将分析结果导出为 JSON，或将筛选后的概览导出为 SVG。
-
-> [!IMPORTANT]
-> PDF 和分析结果保存在本机。分析时，系统会把提取的文字发送给你配置的模型服务商。上传未公开稿件前，请确认服务商的数据使用条款。API 费用与 ChatGPT 订阅分开计算。
 
 点击侧栏的 **English / 中文** 即可切换语言，浏览器会记住选择。新上传、重试分析和手动更新概览时会使用当前语言。单纯切换界面不会调用模型，也不会改写已有分析或翻译原文引文。
 
