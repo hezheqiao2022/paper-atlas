@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper Atlas · 论文创新地图</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;font-size:16px;color:#182f3c;background:#f3f6f9}*{box-sizing:border-box}body{margin:0}aside{width:220px;position:fixed;inset:0 auto 0 0;background:#102e3b;color:#c4d9df;padding:30px 22px}aside h2{color:white;margin:0 0 8px}aside p{font-size:14px;line-height:1.8}nav{margin-top:36px}button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #c8d8df;background:white;color:#22505d;padding:10px 14px}button:hover{background:#edf4f5}button:disabled{opacity:.5;cursor:wait}nav button{display:block;width:100%;text-align:left;margin:8px 0;background:transparent;color:#c4d9df;border:0}nav button.active{background:#244b58;color:white}.primary{background:#087f80;color:white;border-color:#087f80}main{margin-left:220px;padding:34px 40px;max-width:1600px}header{display:flex;align-items:center;justify-content:space-between;gap:20px}h1{font-size:30px;margin:8px 0}h2{font-size:21px;margin:0 0 14px}h3{font-size:18px}p{line-height:1.75}.muted{color:#637986;font-size:14px;line-height:1.8}.eyebrow{color:#087f80;letter-spacing:2px;font-size:14px}.panel{border:1px solid #dae4eb;border-radius:12px;padding:24px;background:white;margin:20px 0}.warning{background:#fff6e3;border-color:#e9d8ab}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}.metric{background:white;border:1px solid #dae4eb;padding:20px;border-radius:12px}.metric strong{display:block;font-size:30px;margin-top:8px}.toolbar,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input,select{padding:11px;border:1px solid #cbd9e2;border-radius:8px;font:inherit;min-width:180px}input{flex:1}.pill{display:inline-block;background:#e9f3f3;color:#22696b;border-radius:5px;padding:4px 8px;font-size:14px;margin:4px 5px 4px 0}.error{color:#b13b34}.empty{text-align:center;padding:55px 20px}.card{border-top:1px solid #e1e8ec;padding:18px 0}.card:first-child{border:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:14px 12px;border-bottom:1px solid #dce5eb;text-align:left;vertical-align:top;min-width:150px}th{background:#f1f6f8}a{color:#087f80}blockquote{margin:10px 0;border-left:3px solid #a8c8cf;padding:6px 14px;color:#5a707a;font-size:14px;white-space:pre-wrap}#notice{white-space:pre-wrap}.mapLane{padding:18px;border-left:4px solid #087f80;background:#f2f8f8;margin:16px 0;border-radius:6px}.mapMembers{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.mapMembers button{text-align:left;max-width:330px}dialog{border:0;border-radius:14px;width:min(920px,95vw);max-height:90vh;padding:28px}dialog::backdrop{background:#0d2d3b80}details{margin:10px 0}summary{cursor:pointer}code{font-size:14px}@media(max-width:850px){aside{position:static;width:100%;padding:18px}nav{display:flex;margin-top:12px;flex-wrap:wrap}nav button{width:auto;margin:0}aside p{display:none}main{margin:0;padding:22px}header{flex-wrap:wrap}.metrics{gap:8px}.metric{padding:14px}}
+#language{margin-top:14px;background:transparent;color:white;padding:6px 12px}#language:hover{background:#244b58}#upload{white-space:nowrap}aside{overflow:auto}.metric{overflow-wrap:anywhere}</style></head><body><aside><h2>Paper Atlas</h2><div>论文创新地图</div><nav><button class="active" data-view="overview">◎ 相似创新概览</button><button data-view="map">◈ 创新地图</button><button data-view="papers">▤ 论文库与任务</button></nav><p>上传原文，理解机制。<br>本机存储 · 模型自动分析<br>不预装示例论文。</p><button id="language" type="button" lang="en">English</button></aside><main><header><div><div class="eyebrow">RESEARCH WORKSPACE</div><h1>先看创新脉络，再决定读什么</h1><div class="muted">批量上传 PDF，自动提取创新点、核查原文引用、比较同组差异。</div></div><button class="primary" id="upload">＋ 批量上传 PDF</button></header><section id="connection" class="panel" hidden></section><div class="metrics"><div class="metric"><span>论文总数</span><strong id="total">0</strong></div><div class="metric"><span>分析完成</span><strong id="ready">0</strong></div><div class="metric"><span>处理中 / 待处理</span><strong id="active">0</strong></div></div><section class="panel warning"><b>分析依据与边界</b><div class="muted">模型分析 PDF 可提取的全文文字，并核对证据页码和原文摘录。当前不读取图片、公式图或扫描页；扫描页会提示先 OCR。创新点指作者声称的贡献，分组和阅读建议是基于本库的模型判断。上传即将论文文本发送给你配置的模型服务。</div></section><section id="notice" class="panel" hidden role="status"></section><div class="toolbar"><input id="search" type="search" placeholder="搜索论文、问题、核心机制…" aria-label="搜索论文"><select id="category" aria-label="类别"></select><button id="regroup">更新创新概览</button><button id="export">导出分析 JSON</button><button id="svg">导出概览 SVG</button></div><div id="content"></div></main><input id="files" type="file" accept=".pdf,application/pdf" multiple hidden><dialog id="detail"><div class="actions" style="justify-content:flex-end"><button id="close">关闭</button></div><div id="detailBody"></div></dialog><script>
+let english=false;
+try { english=localStorage.getItem('atlas-language')==='en' } catch {}
+const translations=Object.assign(Object.create(null),{
+  "Paper Atlas · 论文创新地图": "Paper Atlas · Innovation Map",
+  "论文创新地图": "Innovation Map",
+  "◎ 相似创新概览": "◎ Overview",
+  "◈ 创新地图": "◈ Innovation map",
+  "▤ 论文库与任务": "▤ Library & jobs",
+  "上传原文，理解机制。": "See how papers work.",
+  "本机存储 · 模型自动分析": "Local storage · AI analysis",
+  "不预装示例论文。": "Starts with an empty library.",
+  "先看创新脉络，再决定读什么": "Choose what to read next",
+  "批量上传 PDF，自动提取创新点、核查原文引用、比较同组差异。": "Upload PDFs to identify contributions, verify quotes and compare related papers.",
+  "＋ 批量上传 PDF": "＋ Upload PDFs",
+  "论文总数": "Total papers",
+  "分析完成": "Completed",
+  "处理中 / 待处理": "Running / queued",
+  "分析依据与边界": "What the analysis covers",
+  "模型分析 PDF 可提取的全文文字，并核对证据页码和原文摘录。当前不读取图片、公式图或扫描页；扫描页会提示先 OCR。创新点指作者声称的贡献，分组和阅读建议是基于本库的模型判断。上传即将论文文本发送给你配置的模型服务。": "The model analyzes extractable PDF text. We verify quotes against the cited pages. Images, equations stored as images and scans are excluded. Run OCR on scanned pages first. Contributions reflect the authors’ claims. Groups and reading suggestions are model judgments based on your library. Uploading sends paper text to your configured model provider.",
+  "搜索论文、问题、核心机制…": "Search papers, questions, mechanisms…",
+  "搜索论文": "Search papers",
+  "类别": "Category",
+  "全部类别": "All categories",
+  "更新创新概览": "Refresh overview",
+  "导出分析 JSON": "Export JSON",
+  "导出概览 SVG": "Export SVG",
+  "关闭": "Close",
+  "排队中": "Queued",
+  "分析中": "Analyzing",
+  "已完成": "Complete",
+  "分析失败": "Analysis failed",
+  "建议精读": "Read in depth",
+  "先读代表作，再按差异略读": "Read the representative paper first, then skim for differences",
+  "阅读优先级待核查": "Reading priority uncertain",
+  "服务未返回有效 JSON": "The server returned invalid JSON",
+  "请求失败": "Request failed",
+  "模型服务尚未配置": "Model service not configured",
+  "在启动服务的终端设置 OPENAI_API_KEY、OPENAI_MODEL；兼容服务还可设置 OPENAI_BASE_URL。密钥只留在服务端，不要粘贴到页面或提交到 Git。配置后重启服务，失败任务可点击重试。": "Set OPENAI_API_KEY and OPENAI_MODEL in the terminal where you start the server. For compatible providers, you can also set OPENAI_BASE_URL. Keep keys on the server. Never paste them here or commit them to Git. Restart the server and retry failed jobs.",
+  "无法连接本地服务。请按照 README 运行 python server.py，再打开 http://127.0.0.1:8765。": "Cannot reach the local server. Follow the README to run python server.py and open http://127.0.0.1:8765.",
+  "待分析": "Pending analysis",
+  "未知论文": "Unknown paper",
+  "打开 PDF": "Open PDF",
+  "正在比较全库创新机制，生成新版概览…": "Comparing mechanisms across the library and building a new overview…",
+  "概览更新失败：": "Overview update failed: ",
+  "已保留上一版概览。可点击“更新创新概览”重试。": "The previous overview is still available. Select “Refresh overview” to retry.",
+  "部分已完成论文尚未进入当前概览，等待自动更新或手动重试。": "Some completed papers are missing from this overview. Wait for the automatic update or refresh manually.",
+  "从第一批论文开始": "Add your first papers",
+  "没有示例或预装内容。点击“批量上传 PDF”，自动进入分析队列。": "Select “Upload PDFs” to queue papers for analysis.",
+  "后续上传会追加到同一论文库，相同文件按内容去重。": "Future uploads join this library. Duplicate files are skipped based on their contents.",
+  "论文库与任务": "Library & jobs",
+  "创新点与证据": "Contributions & evidence",
+  "重试分析": "Retry analysis",
+  "没有匹配的论文。": "No matching papers.",
+  "机制与创新地图": "Innovation map",
+  "按模型比较所得的创新家族组织，节点是论文；每个家族展示共同机制。分组依据见相似创新概览。": "Each node is a paper. Groups show the mechanism their papers share. See the overview for the reasoning behind each group.",
+  "代表作 · ": "Representative · ",
+  "全文分析完成后自动生成创新地图。": "The map appears automatically after full-text analysis.",
+  "相似创新，一组看懂": "Compare related contributions",
+  "比较机制、任务假设与证据，避免仅因替换模型骨干就视为新思路。筛选命中一篇时会保留完整组，方便比较。": "Compare mechanisms, task assumptions and evidence. A change of backbone alone may add little novelty. When one paper matches a filter, the entire group stays visible for comparison.",
+  " 篇": " papers",
+  "共同创新思路：": "Shared idea: ",
+  "建议先读：": "Read first: ",
+  "论文": "Paper",
+  "关键差异": "Key differences",
+  "阅读建议与理由": "Reading advice and rationale",
+  "原文依据": "Source evidence",
+  "查看证据": "View evidence",
+  "论文尚在分析，或当前没有匹配的创新分组。可在“论文库与任务”查看进度。": "Analysis is in progress or no groups match. Check progress in Library & jobs.",
+  "研究问题：": "Research question: ",
+  "核心机制：": "Core mechanism: ",
+  "作者声称的创新与原文依据": "Author claims and supporting evidence",
+  "PDF 第 ": "PDF page ",
+  " 页 · 摘录已匹配原文": " · Quote verified against source",
+  "局限与证据边界：": "Limitations and scope of evidence: ",
+  "已处理 ": "Processed ",
+  " 页 / ": " pages / ",
+  " 个文字片段；不包含图片理解。模型：": " text segments. Images excluded. Model: ",
+  "上传 ": "Uploading ",
+  "请上传不超过 30 MB 的 PDF": "Choose a PDF up to 30 MB",
+  "新增 ": "Added ",
+  " 篇，跳过重复 ": ", duplicates skipped ",
+  " 篇，失败 ": ", failed ",
+  " 篇。新增文件已进入自动分析队列。": ". New files are queued for analysis.",
+  "已请求重新比较当前库中已分析完成的论文。": "Requested a new comparison of all completed papers.",
+  "已导出分析数据。完整原文与任务状态请备份服务端 data 文件夹。": "Analysis exported. Back up the server’s data folder to keep PDFs and job status.",
+  "还没有可导出的创新分组": "No groups to export yet",
+  "Paper Atlas · 创新概览（模型分析）": "Paper Atlas · Innovation overview (AI analysis)",
+  "服务重启后继续": "Resuming after server restart",
+  "请在服务端配置 OPENAI_API_KEY 和 OPENAI_MODEL，然后点击重试。": "Set OPENAI_API_KEY and OPENAI_MODEL on the server and retry.",
+  "远程模型服务必须使用 HTTPS": "Remote model services require HTTPS.",
+  "模型 API 返回 HTTP %s；请检查模型名称、额度和 JSON 模式支持。": "Model API returned HTTP %s. Check the model name, quota and JSON mode support.",
+  "无法连接模型服务或请求超时；已保留 PDF，可重试。": "Model connection failed or timed out. PDF saved for retry.",
+  "模型输出未完整结束，未写入分析结果。": "Incomplete model response. Analysis was not saved.",
+  "模型未返回 JSON 对象": "Expected a JSON object from the model.",
+  "缺少 PDF 解析依赖，请先安装 requirements.txt。": "Missing PDF parser. Install requirements.txt.",
+  "PDF 已加密，无法读取。": "Cannot read encrypted PDFs.",
+  "PDF 页数应为 1–500 页。": "PDFs must contain 1–500 pages.",
+  "第 %s 页无法提取足够文字；请先 OCR，避免遗漏图像或扫描页。": "Insufficient text on pages %s. Run OCR first.",
+  "全文超过 50 万字符，请拆分后再上传。": "Text exceeds 500,000 characters. Split the PDF before uploading.",
+  "模型没有提供可核查的原文证据。": "The model supplied no verifiable evidence.",
+  "证据格式错误": "Invalid evidence format",
+  "原文证据缺少有效页码或摘录。": "Missing page number or quotation.",
+  "模型引用与 PDF 第 %s 页原文不匹配，已拒绝结果。": "Quote does not match PDF page %s. Result rejected.",
+  "阅读全文片段 %s/%s": "Reading section %s/%s",
+  "片段分析格式错误": "Invalid section analysis",
+  "全文未找到可核查的创新证据": "No verifiable evidence of contributions found",
+  "整合创新点与证据": "Combining contributions and evidence",
+  "证据过长，当前模型整合预算不足；未截断全文。": "Evidence exceeds the model budget. No text was truncated.",
+  "分析字段缺失：": "Missing analysis field: ",
+  "未提取到创新点": "No contributions extracted",
+  "创新描述缺失": "Missing contribution description",
+  "创新分组格式错误": "Invalid group format",
+  "分组说明缺失": "Missing group description",
+  "不允许空分组": "Empty group",
+  "分组包含未知论文": "Unknown paper in group",
+  "组内差异或阅读理由缺失": "Missing differences or reading rationale",
+  "阅读优先级格式错误": "Invalid reading priority",
+  "代表作不在组内": "Representative paper outside group",
+  "分组存在遗漏或重复论文；保留上一版概览。": "Missing or duplicate papers. Previous overview retained.",
+  "全库分析超过 15 万字符；需要分层聚类扩展，当前保留上一版概览。": "Library analysis exceeds 150,000 characters and requires hierarchical clustering. Previous overview retained.",
+  "解析 PDF 全文": "Extracting PDF text",
+  "全文分析完成": "Full-text analysis complete",
+  "分析失败，可重试": "Analysis failed. Retry available.",
+  "处理失败（%s）；原文已保留。": "Processing failed (%s). PDF retained.",
+  "仅允许本机同源访问": "Local same-origin access only",
+  "仅可重试失败的论文": "Only failed papers can be retried",
+  "等待重试": "Waiting to retry",
+  "PDF 大小应在 5 字节至 30 MB 之间": "PDF must be between 5 bytes and 30 MB",
+  "无效或不完整的 PDF": "Invalid or incomplete PDF",
+  "等待自动分析": "Waiting for analysis"
+});
+function t(s){
+  if(!english || !s) return s;
+  if(translations[s]) return translations[s];
+  for(const [pattern,translation] of variableMessages){
+    const match=s.match(pattern);
+    if(match) return translation.replace('%s',()=>match[1]);
+  }
+  return s;
+}
+const variableMessages=Object.entries(translations)
+  .filter(([key])=>key.includes('%s')||key==='分析字段缺失：')
+  .map(([key,value])=>[new RegExp('^'+key.replace('%s','(.+)')+(key.endsWith('：')?'(.+)':'')+'$'),value+(key.endsWith('：')?'%s':'')]);
+const labels=[];
+const walker=document.createTreeWalker(document,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){
+  const node=walker.currentNode;
+  if(translations[node.data]) labels.push([node,node.data]);
+}
+function applyLanguage(){
+  document.documentElement.lang=english?'en':'zh-CN';
+  for(const [node,label] of labels) node.data=t(label);
+  $('#language').textContent=english?'中文':'English';
+  $('#language').lang=english?'zh-CN':'en';
+  $('#search').placeholder=t('搜索论文、问题、核心机制…');
+  $('#search').setAttribute('aria-label',t('搜索论文'));
+  $('#category').setAttribute('aria-label',t('类别'));
+}
+
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let library={papers:[],overview:{groups:[]},overview_status:{status:'empty'}},view='overview',busy=false;const statusLabels={queued:'排队中',analyzing:'分析中',ready:'已完成',error:'分析失败'},readLabels={'read deeply':'建议精读','skim after representative':'先读代表作，再按差异略读',uncertain:'阅读优先级待核查'};
+function notice(t){$('#notice').hidden=false;$('#notice').textContent=t}async function request(path,options){let r=await fetch(path,{...options,headers:{'X-Atlas-Language':english?'en':'zh',...options?.headers}}),v;try{v=await r.json()}catch{throw Error(t("服务未返回有效 JSON"))}if(!r.ok)throw Error(t(v.error)||t("请求失败"));return v}
+let offline=false;
+async function refresh(){
+  try{library=await request('/api/library');offline=false}
+  catch{offline=true}
+  renderConnection();
+  render();
+}
+function renderConnection(){
+ if(!offline){$('#connection').hidden=!!library.configured;if(!library.configured)$('#connection').innerHTML=`<b>${t("模型服务尚未配置")}</b><p class="muted">${t("在启动服务的终端设置 OPENAI_API_KEY、OPENAI_MODEL；兼容服务还可设置 OPENAI_BASE_URL。密钥只留在服务端，不要粘贴到页面或提交到 Git。配置后重启服务，失败任务可点击重试。")}</p>`;}else{$('#connection').hidden=false;$('#connection').textContent=t("无法连接本地服务。请按照 README 运行 python server.py，再打开 http://127.0.0.1:8765。");}}
+function shown(){let q=$('#search').value.toLowerCase(),c=$('#category').value;return library.papers.filter(p=>{let a=p.analysis||{};return(!c||(a.category?'c:'+a.category:'pending')===c)&&[a.title||p.filename,a.problem,a.mechanism,...(a.contributions||[]).map(x=>x.claim)].join(' ').toLowerCase().includes(q)})}
+function visibleGroups(ps){let ids=new Set(ps.map(p=>p.id));return (library.overview.groups||[]).filter(g=>g.members.some(m=>ids.has(m.id)))}function title(id){let p=library.papers.find(p=>p.id===id);return p?(p.analysis?.title||p.filename):t("未知论文")}function source(p){return `<a href="/api/pdf/${encodeURIComponent(p.id)}" target="_blank" rel="noopener">${t("打开 PDF")}</a>`}
+function render(){let old=$('#category').value,cats=[...new Set(library.papers.map(p=>p.analysis?.category||''))];
+$('#category').innerHTML=`<option value="">${t('全部类别')}</option>`+cats.map(c=>`<option value="${c?'c:'+esc(c):'pending'}">${esc(c||t('待分析'))}</option>`).join('');
+$('#category').value=old;
+if($('#category').selectedIndex<0)$('#category').selectedIndex=0;
+$('#total').textContent=library.papers.length;$('#ready').textContent=library.papers.filter(p=>p.status==='ready').length;$('#active').textContent=library.papers.filter(p=>['queued','analyzing'].includes(p.status)).length;let ps=shown(),gs=visibleGroups(ps),os=library.overview_status;let stale=library.papers.filter(p=>p.status==='ready').some(p=>!(library.overview.paper_ids||[]).includes(p.id));let banner=os.status==='analyzing'?`<section class="panel">${t("正在比较全库创新机制，生成新版概览…")}</section>`:os.status==='error'?`<section class="panel warning">${t("概览更新失败：")}${esc(t(os.error))}<p class="muted">${t("已保留上一版概览。可点击“更新创新概览”重试。")}</p></section>`:'';if(stale)banner+=`<p class="muted">${t("部分已完成论文尚未进入当前概览，等待自动更新或手动重试。")}</p>`;if(!library.papers.length){$('#content').innerHTML=`<section class="panel empty"><h2>${t("从第一批论文开始")}</h2><p class="muted">${t("没有示例或预装内容。点击“批量上传 PDF”，自动进入分析队列。")}<br>${t("后续上传会追加到同一论文库，相同文件按内容去重。")}</p></section>`;return}if(view==='papers'){$('#content').innerHTML=`${banner}<section class="panel"><h2>${t("论文库与任务")}</h2>${ps.map(p=>`<article class="card"><span class="pill">${esc(t(statusLabels[p.status]))}</span><span class="pill">${esc(p.analysis?.category||t('待分析'))}</span><h3>${esc(p.analysis?.title||p.filename)}</h3><p class="muted">${esc(t(p.progress))}</p>${p.error?`<p class="error">${esc(t(p.error))}</p>`:''}${p.analysis?`<p>${esc(p.analysis.takeaway)}</p><p class="muted">${esc(p.analysis.mechanism)}</p>`:''}<div class="actions">${source(p)}${p.status==='ready'?`<button data-detail="${esc(p.id)}">${t("创新点与证据")}</button>`:''}${p.status==='error'?`<button data-retry="${esc(p.id)}">${t("重试分析")}</button>`:''}</div></article>`).join('')||`<p>${t("没有匹配的论文。")}</p>`}</section>`;return}if(view==='map'){$('#content').innerHTML=banner+`<section class="panel"><h2>${t("机制与创新地图")}</h2><p class="muted">${t("按模型比较所得的创新家族组织，节点是论文；每个家族展示共同机制。分组依据见相似创新概览。")}</p>${gs.map(g=>`<div class="mapLane"><h3>${esc(g.name)}</h3><p>${esc(g.common)}</p><div class="mapMembers">${g.members.map(m=>`<button data-detail="${esc(m.id)}">${esc(title(m.id))}<br><span class="muted">${m.id===g.representative?t("代表作 · "):''}${esc(t(readLabels[m.read]))}</span></button>`).join('')}</div></div>`).join('')||`<p class="empty">${t("全文分析完成后自动生成创新地图。")}</p>`}</section>`;return}$('#content').innerHTML=banner+`<section class="panel"><h2>${t("相似创新，一组看懂")}</h2><p class="muted">${t("比较机制、任务假设与证据，避免仅因替换模型骨干就视为新思路。筛选命中一篇时会保留完整组，方便比较。")}</p>${gs.map(g=>`<article class="card"><span class="pill">${g.members.length}${english&&g.members.length===1?" paper":t(" 篇")}</span><h3>${esc(g.name)}</h3><p><b>${t("共同创新思路：")}</b>${esc(g.common)}</p><p>${esc(g.overview)}</p><p><b>${t("建议先读：")}</b>${esc(title(g.representative))}${english?". ":"。"}${esc(g.representative_reason)}</p><div class="scroll"><table><thead><tr><th>${t("论文")}</th><th>${t("关键差异")}</th><th>${t("阅读建议与理由")}</th><th>${t("原文依据")}</th></tr></thead><tbody>${g.members.map(m=>`<tr><td>${esc(title(m.id))}</td><td>${esc(m.difference)}</td><td><span class="pill">${esc(t(readLabels[m.read]))}</span><p>${esc(m.reason)}</p></td><td><button data-detail="${esc(m.id)}">${t("查看证据")}</button></td></tr>`).join('')}</tbody></table></div></article>`).join('')||`<p class="empty">${t("论文尚在分析，或当前没有匹配的创新分组。可在“论文库与任务”查看进度。")}</p>`}</section>`}
+function showDetail(id){let p=library.papers.find(p=>p.id===id);if(!p?.analysis)return;let a=p.analysis;$('#detailBody').innerHTML=`<h2>${esc(a.title)}</h2><span class="pill">${esc(a.category)}</span><p><b>${t("研究问题：")}</b>${esc(a.problem)}</p><p><b>${t("核心机制：")}</b>${esc(a.mechanism)}</p><h3>${t("作者声称的创新与原文依据")}</h3>${a.contributions.map(c=>`<article class="card"><p>${esc(c.claim)}</p>${c.evidence.map(e=>`<div class="muted">${t("PDF 第 ")}${e.page}${t(" 页 · 摘录已匹配原文")}</div><blockquote>${esc(e.quote)}</blockquote>`).join('')}</article>`).join('')}<p><b>${t("局限与证据边界：")}</b>${esc(a.limitations)}</p><p class="muted">${t("已处理 ")}${a.coverage.pages}${t(" 页 / ")}${a.coverage.chunks}${t(" 个文字片段；不包含图片理解。模型：")}${esc(a.model)}</p>${source(p)}`;$('#detail').showModal()}
+$('#close').onclick=()=>$('#detail').close();document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render()});$('#search').oninput=render;$('#category').onchange=render;$('#upload').onclick=()=>$('#files').click();$('#files').onchange=async e=>{let files=[...e.target.files];if(!files.length)return;$('#upload').disabled=true;let added=0,duplicates=0,errors=[];for(let [i,file]of files.entries()){notice(`${t("上传 ")}${i+1}/${files.length}${english?": ":"："}${file.name}`);try{if(!/\.pdf$/i.test(file.name)||file.size>30*1024*1024)throw Error(t("请上传不超过 30 MB 的 PDF"));let r=await request('/api/upload',{method:'POST',headers:{'Content-Type':'application/pdf','X-Paper-Name':encodeURIComponent(file.name)},body:file});r.duplicate?duplicates++:added++;await refresh()}catch(err){errors.push(file.name+(english?': ':'：')+err.message)}}notice(`${t("新增 ")}${added}${t(" 篇，跳过重复 ")}${duplicates}${t(" 篇，失败 ")}${errors.length}${t(" 篇。新增文件已进入自动分析队列。")}${errors.length?'\n'+errors.join('\n'):''}`);$('#upload').disabled=false;e.target.value='';view='papers';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));await refresh()};$('#content').onclick=async e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.detail)showDetail(b.dataset.detail);if(b.dataset.retry){b.disabled=true;try{await request('/api/retry/'+encodeURIComponent(b.dataset.retry),{method:'POST'});await refresh()}catch(err){notice(err.message)}finally{b.disabled=false}}};$('#regroup').onclick=async()=>{try{await request('/api/regroup',{method:'POST'});notice(t("已请求重新比较当前库中已分析完成的论文。"));await refresh()}catch(e){notice(e.message)}};function download(name,data,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}$('#export').onclick=async()=>{try{let d=await request('/api/export');download('paper-atlas-analysis.json',JSON.stringify(d,null,2),'application/json');notice(t("已导出分析数据。完整原文与任务状态请备份服务端 data 文件夹。"))}catch(e){notice(e.message)}};$('#svg').onclick=()=>{let gs=visibleGroups(shown());if(!gs.length)return notice(t("还没有可导出的创新分组"));let lines=[];for(let g of gs){lines.push({text:g.name,bold:true},{text:g.common});for(let m of g.members){lines.push({text:title(m.id),bold:true},{text:m.difference})}}let wrapped=[];for(let l of lines){let chars=Array.from(l.text);for(let i=0;i<chars.length;i+=48)wrapped.push({text:chars.slice(i,i+48).join(''),bold:l.bold})}let h=100+wrapped.length*30;download('paper-atlas-overview.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="${h}"><rect width="100%" height="100%" fill="#f3f6f9"/><g font-family="sans-serif" fill="#173e49"><text x="40" y="40" font-size="24">${t("Paper Atlas · 创新概览（模型分析）")}</text>${wrapped.map((l,i)=>`<text x="40" y="${85+i*30}" font-size="16" font-weight="${l.bold?'bold':'normal'}">${esc(l.text)}</text>`).join('')}</g></svg>`,'image/svg+xml')};
+$('#language').onclick=()=>{
+  english=!english;
+  try{localStorage.setItem('atlas-language',english?'en':'zh')}catch{}
+  applyLanguage();
+  $('#notice').hidden=true;
+  renderConnection();
+  render();
+};
+applyLanguage();
+render();
+refresh();
+setInterval(()=>{if(!busy){busy=true;refresh().finally(()=>busy=false)}},3000);
+</script></body></html>
