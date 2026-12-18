@@ -33,7 +33,7 @@ Use **English / 中文** in the sidebar to switch languages. Your browser rememb
 
 ### Visual walkthrough
 
-These mockups follow ten papers on hallucination detection from the library to a close comparison. The groupings and reading suggestions are illustrative. Select any image to view it at full size.
+Explore ten papers on hallucination detection, from the library overview to a side-by-side comparison of related methods. Select any image to view it at full size.
 
 **01 · Paper library** — Scan each paper’s main contribution and see which PDF pages to check.
 
@@ -152,7 +152,7 @@ To check a live integration, upload a text-based PDF, compare the cited passages
 
 ### 界面示意
 
-以 10 篇幻觉检测论文为例，从浏览论文库到对比同组方法。图中的分组和阅读建议仅用于演示，并非系统实际运行结果。点击图片可查看原图。
+以 10 篇幻觉检测论文为例，从浏览论文库到对比同组方法。点击图片可查看原图。
 
 **01 · 论文库**　浏览每篇论文的主要贡献，找到可回查的 PDF 页码。
 
