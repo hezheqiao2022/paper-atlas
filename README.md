@@ -2,89 +2,134 @@
   <img src="dist/paper-atlas.png" width="720" alt="Paper Atlas — Read the landscape. Find what matters. 读懂研究全景，找到值得精读的工作。">
 </p>
 
-上传 PDF → 自动阅读全文文字 → 提取带页码证据的创新点 → 与现有论文比较归组 → 生成创新地图和阅读概览。
+<p align="center">
+  <a href="#english">English</a> · <a href="#中文">中文</a>
+</p>
 
-**这是需要启动 Python 后台的本地应用，不再是双击即可独立分析的 HTML。** 请按下面步骤安装依赖、在终端设置模型密钥和模型名称，然后启动。首次使用论文库为空；以后批量上传会追加到同一数据库。不含示例论文，也无需手动填写创新点。
+## English
 
+**Paper Atlas** helps you decide which papers to read in depth. Upload a batch of PDFs to see how related papers approach the same problem, where their methods differ, and which paper to read first. Each extracted contribution links to a page number and a quotation you can check in the original PDF.
 
-A local, single-user research library for continual PDF uploads, evidence-grounded contribution extraction, and mechanism-level comparisons. Use the sidebar to switch between Chinese and English. Your browser remembers the selection. New analyses, retries and overview refreshes use the selected language. Existing results and verbatim quotes stay unchanged when you switch. The library starts empty. No sample papers, private API keys, user data, or hosting identities are included in the release archive.
+The library starts empty and grows with each upload. PDFs and analyses stay on your computer. **The server sends extracted text to your configured model provider for analysis.** Choose a provider you trust with your documents. API charges are separate from a ChatGPT subscription.
 
-侧栏点击 **English / 中文** 即可切换，浏览器会记住选择。新上传和重试的论文按当前语言分析。切换本身不调用模型，也不会翻译已有结果。如需英文分组，可切换后点击 **Refresh overview**，这会调用模型重新生成概览。
+### Explore your library
 
-## Run
+- **Overview** groups papers by shared mechanisms. Start with the representative paper, then compare the other papers’ differences and reading recommendations.
+- **Innovation map** shows each group and its papers. Select a paper to inspect its research question, mechanism, claims, evidence and limitations.
+- **Library & jobs** tracks uploads and analysis progress. Retry failed papers, search by topic or mechanism, and filter by category. Duplicate files are skipped using SHA-256.
+- **Export** saves analyses and the overview as JSON or the filtered overview as SVG.
 
-Requires Python 3.9+ and network access to install `pypdf` and call your chosen model service.
+Use **English / 中文** in the sidebar to switch languages. Your browser remembers the setting. New uploads, retries and manual overview refreshes use the selected language. Switching alone makes no model calls and leaves existing results and original quotations unchanged.
+
+### Quick start
+
+Paper Atlas runs a local Python server. You need Python 3.9+, network access and a model that supports Chat Completions JSON mode (`response_format: {"type":"json_object"}`).
+
+From the project directory, run these commands in a macOS or Linux terminal. Replace the two placeholders with your own values.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-```
 
-Set environment variables **in your own terminal**, then start the server. `.env.example` documents names; `.env` is not automatically loaded.
-
-```sh
 export OPENAI_API_KEY='YOUR_API_KEY'
 export OPENAI_MODEL='YOUR_MODEL_ID'
-# Optional: an OpenAI-compatible endpoint that supports Chat Completions JSON mode.
+# Optional for an OpenAI-compatible provider
 # export OPENAI_BASE_URL='https://your-provider.example/v1'
 python server.py
 ```
 
-Open **http://127.0.0.1:8765**. Model selection is explicit: no hard-coded model or automatic paid fallback. Standard OpenAI and compatible Chat Completions endpoints must support `response_format: {type: "json_object"}`. Not every compatible provider/model supports it; an incompatible response produces a visible failure. Never commit keys. API usage is charged by your provider, separately from any ChatGPT subscription.
+Open [Paper Atlas](http://127.0.0.1:8765) and select **Upload PDFs**. Keep the terminal open while the server runs. The server reads environment variables directly. It does not load `.env` automatically. See [`.env.example`](.env.example) for available settings. Never commit API keys.
 
-## Workflow
+### How to interpret the results
 
-1. Select multiple PDFs. Each upload is saved under `data/pdfs/` and SHA-256 deduplicated against the existing library.
-2. A background worker extracts text **from every page**, segments all extracted text with page provenance, and asks the configured model to identify contribution/mechanism/experiment/limitation evidence.
-3. Evidence quotations are checked against the supplied page text (whitespace normalized). Invalid citations fail the job instead of becoming accepted analysis.
-4. A synthesis call produces the research question, mechanism, author-claimed contributions, limitations and page-linked evidence. These evidence quotations are checked again against the PDF text.
-5. When the queued batch completes, a model compares all completed paper analyses. It creates innovation families, shared mechanisms, paper-level differences, representative reading choices, and reasons for deep reading or skimming.
-6. New uploads follow the same process and update the existing library. Model grouping must include every completed paper exactly once. A bad or failed update preserves the previous overview and shows an error.
+The server extracts text page by page, splits it into segments and checks model quotations against the cited pages after normalizing whitespace. It checks the quotations again after synthesis. A mismatch fails the job. A matching quotation confirms the wording on the page. Scientific validity and originality still require your judgment.
 
-There are no manual innovation/classification fields. Click “创新点与证据” to inspect the extracted evidence. Classification and recommendations are model interpretations; quote matching does **not** prove that a scientific conclusion or originality claim is correct. Grouping is paper-level based on its overall contributions; a paper is currently assigned to one primary group, even if it has multiple contributions.
+After a batch finishes, the model compares all completed analyses. Each paper belongs to one primary group, even if it makes several contributions. A failed update preserves the previous overview. Group names and membership can change, and the cost of regrouping grows with the library.
 
-## Storage and recovery
+### Limits and recovery
 
-- PDFs, tasks and analyses persist in the server's `data/` directory, independent of browser storage. Uploads and queues survive restarts; interrupted analyses are queued again. Restarted analyses may repeat paid calls already made before interruption.
-- Back up the entire `data/` directory **while the server is stopped**. JSON export includes analyses and overview, not PDF binaries. Restore by putting the complete backup at the same configured data path. JSON reimport is not currently implemented.
-- Set `PAPER_ATLAS_DATA` to select another absolute data directory. Keep it private and out of Git.
-- Failed paper jobs expose a retry button. An overview failure has a separate retry button. There are no automatic repeated paid retries.
-- Existing standalone HTML browser-local data is not automatically migrated. Export your previous records before changing versions; reupload source PDFs to the new server for automatic analysis. This server never deletes browser IndexedDB or localStorage.
+- **PDFs** must contain extractable text. Each file is limited to 30 MB, 500 pages and 500,000 extracted characters. Decrypt password-protected files first. Any page with fewer than 30 extracted characters can trigger an OCR request, including sparse covers and figure pages.
+- **Extraction** uses `pypdf`. Multi-column reading order may vary. There is no built-in OCR, image or equation interpretation, or layout reconstruction.
+- **Model inputs** are capped at 16,000 characters per text segment and 150,000 characters each for evidence synthesis and library grouping. Your provider may impose smaller limits.
+- **Backups** should include the entire `data/` directory while the server is stopped. Restore it to the same location or set `PAPER_ATLAS_DATA` to an absolute path. JSON exports omit PDFs and cannot be imported. For older browser-only libraries, export your previous records and upload the original PDFs again.
+- **Restarts** return interrupted jobs to the queue and may repeat paid calls. Retry failed jobs in **Library & jobs** or select **Refresh overview** to repeat the comparison.
+- **Local use only.** The single-user server binds to `127.0.0.1` and has no account authentication. Keep the service and data directory private.
 
-## Supported scope and limits
+### Development
 
-- Text-based PDFs only, up to 30 MB, 500 pages, and 500,000 extracted characters per file. Encrypted documents require an empty password or must be decrypted first.
-- Pages with fewer than 30 extracted characters are rejected with an OCR request, to avoid silently analyzing incomplete documents. This can reject text-light cover/figure pages as well. No built-in OCR, image analysis, equation understanding, or layout reconstruction. Two-column extraction order depends on `pypdf`.
-- Each text segment is at most 16,000 characters. Full evidence synthesis and full-library grouping each have a 150,000-character payload cap. Larger collections need a hierarchical clustering/index layer; this release stops explicitly instead of silently dropping papers or evidence. Provider context limits may be lower and surface as failures.
-- Full regrouping occurs after each completed upload batch; costs grow with the size of the library. Group labels can change with new papers and model nondeterminism. This release does not promise persistent group IDs.
-- Single-user **local service only**, bound to 127.0.0.1 with Host/Origin checks. It is not a multi-user authenticated web deployment. Do not expose it through a public proxy without adding authentication, authorization, quotas, and isolated storage.
-- The server sends extracted paper text to your configured provider. It does not send the PDF binary. Use a provider appropriate for the documents you upload.
-
-## Test
+[`server.py`](server.py) handles the HTTP API, SQLite storage, queue, PDF extraction and model calls. [`dist/index.html`](dist/index.html) contains the browser interface. [`test_server.py`](test_server.py) uses temporary records and mocked model responses.
 
 ```sh
 python -m unittest discover -v
 ```
 
-Unit tests mock model responses and verify text coverage, quote grounding, grouping membership, upload deduplication, persistence, and restart behavior. They do not validate live model quality. To validate the real integration, configure an API key/model, upload a real text-based PDF, inspect extracted contributions and original-page evidence, then upload another batch and check the updated groups.
+To check a live integration, upload a text-based PDF, compare the cited passages with the original and upload a second batch to verify regrouping.
 
-## Release validation in this environment
+[OpenAI API quickstart](https://developers.openai.com/api/docs/quickstart) · [Structured Outputs and JSON mode](https://developers.openai.com/api/docs/guides/structured-outputs)
 
-Python unit tests and frontend JavaScript syntax checks have passed. Installation of `pypdf` was blocked by the current execution environment's package/network access; a live model key/model was not configured. Actual generated-PDF text extraction and quote matching were verified using an existing local copy of pypdf. Paid model calls, browser interaction, and hosted deployment remain unverified. The source includes these implementations, not simulated successful model outputs.
+---
 
-## Structure
+## 中文
 
-- `server.py`: local HTTP API, SQLite library, persistent task queue, PDF parsing, model calls, evidence and group validation.
-- `dist/index.html`: dependency-free browser interface, batch upload, task progress, groups, map and SVG/JSON export.
-- `test_server.py`: isolated unit tests; their temporary records never populate the library.
-- `.env.example`: environment variable names only.
+**Paper Atlas** 帮你从一批相关论文里挑出值得精读的工作。批量上传 PDF 后，你可以先看哪些论文用相似的方法解决同一个问题，再比较它们的关键差异，决定从哪篇读起。每项提取出的贡献都附有页码和原文摘录，方便回到 PDF 核对。
 
-## Open-source preparation
+论文库初始为空，后续上传会追加到同一库中。PDF 和分析结果保存在本机。**分析时，服务端会将提取的论文文字发送给你配置的模型服务商。** 请根据文档的保密要求选择服务商。API 费用与 ChatGPT 订阅分开计算。
 
-The release ZIP intentionally excludes `.git/`, `.openai/`, `.venv/`, `data/`, caches and credentials. No repository has been published. A license has not been chosen yet; add the license you intend to grant before publishing. No paper PDFs are redistributed.
+### 如何使用
 
-## API documentation references
+- **相似创新概览** 按共同机制归组。先读每组的代表作，再根据其他论文的差异和推荐理由决定精读还是略读。
+- **创新地图** 展示各组的共同机制和论文。点击论文即可查看研究问题、核心机制、作者声称的贡献、原文证据与局限。
+- **论文库与任务** 显示上传和分析进度，支持重试失败任务、按主题或机制搜索、按类别筛选。系统通过 SHA-256 识别并跳过重复文件。
+- **导出** 支持将分析结果和概览保存为 JSON，或将筛选后的概览保存为 SVG。
 
-- https://developers.openai.com/api/docs/quickstart
-- https://developers.openai.com/api/docs/guides/structured-outputs (JSON formatting is not a substitute for evidence validation.)
+点击侧栏的 **English / 中文** 即可切换语言，浏览器会记住选择。新上传、重试分析和手动更新概览时会使用当前语言。单纯切换界面不会调用模型，也不会改写已有分析或翻译原文引文。
+
+### 快速开始
+
+Paper Atlas 需要启动本地 Python 服务。请准备 Python 3.9 或更高版本、网络连接，以及支持 Chat Completions JSON 模式（`response_format: {"type":"json_object"}`）的模型。
+
+在 macOS 或 Linux 终端进入项目目录，将下面的密钥和模型名称替换为自己的配置后运行。
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
+export OPENAI_API_KEY='YOUR_API_KEY'
+export OPENAI_MODEL='YOUR_MODEL_ID'
+# 使用兼容 OpenAI 接口的服务时，可按需设置以下地址
+# export OPENAI_BASE_URL='https://your-provider.example/v1'
+python server.py
+```
+
+打开 [Paper Atlas](http://127.0.0.1:8765)，点击 **批量上传 PDF**。使用期间请保持终端运行。服务直接读取环境变量，不会自动加载 `.env` 文件。可用设置见 [`.env.example`](.env.example)。请勿将密钥提交到 Git。
+
+### 如何理解分析结果
+
+服务会逐页提取文字并分段处理，统一空白字符后，将模型给出的引文与对应页的文字比对。整合分析结果后，系统会再次核对引文。引文不匹配时，任务会报错。匹配成功只能确认该页出现过这段文字，研究结论是否成立、贡献是否原创，仍需读者判断。
+
+每批任务完成后，模型会重新比较全库已完成的分析。即使一篇论文有多项贡献，也只会归入一个主要分组。更新失败时会保留上一版概览。组名和成员可能随分析变化，重新分组的费用也会随论文库扩大而增加。
+
+### 使用限制与数据恢复
+
+- **PDF 要求** 每个文件最多 30 MB、500 页、50 万个可提取字符。请先解除密码保护。任何一页提取出的文字少于 30 个字符，都可能触发 OCR 提示，包括文字较少的封面和插图页。
+- **文字提取** 使用 `pypdf`，多栏排版的阅读顺序可能有误。当前不内置 OCR，不解读图片或公式，也不还原版面。
+- **模型输入** 每个文字片段最多 1.6 万字符，证据整合和全库分组各自最多 15 万字符。模型服务商可能有更低的上限。
+- **备份与恢复** 请先停止服务，再备份整个 `data/` 目录。恢复时放回原路径，或通过 `PAPER_ATLAS_DATA` 指定绝对路径。JSON 导出不含 PDF，暂不支持重新导入。旧版纯浏览器用户请先导出原记录，再重新上传 PDF。
+- **任务恢复** 重启后，中断的任务会重新排队，可能重复产生 API 费用。单篇失败可在 **论文库与任务** 中重试，分组失败可点击 **更新创新概览**。
+- **仅限本机使用。** 单用户服务监听 `127.0.0.1`，没有账号认证。请勿将服务或数据目录公开到互联网。
+
+### 开发与测试
+
+[`server.py`](server.py) 负责 HTTP 接口、SQLite 存储、任务队列、PDF 解析和模型调用。[`dist/index.html`](dist/index.html) 包含浏览器界面。[`test_server.py`](test_server.py) 使用临时数据和模拟模型响应。
+
+```sh
+python -m unittest discover -v
+```
+
+如需验证真实模型，请先上传一篇文字版 PDF，逐条核对引文和原文，再上传第二批论文，检查分组是否更新。
+
+[OpenAI API 快速入门](https://developers.openai.com/api/docs/quickstart) · [结构化输出与 JSON 模式](https://developers.openai.com/api/docs/guides/structured-outputs)
+
+[English](#english) · [返回中文介绍](#中文)
