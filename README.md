@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="#english">English</a> · <a href="#quick-start">Quick start</a> · <a href="#milestones">Milestones</a> · <a href="TECHNICAL_REPORT.md">Technical report</a><br>
-  <a href="#中文">中文</a> · <a href="#快速开始">快速开始</a> · <a href="#版本演进">版本演进</a> · <a href="TECHNICAL_REPORT.zh-CN.md">技术报告</a>
+  <a href="#english">English</a> · <a href="#quick-start">Quick start</a> · <a href="#milestones">Milestones</a> · <a href="TECHNICAL_REPORT.pdf">Technical report (PDF)</a><br>
+  <a href="#中文">中文</a> · <a href="#快速开始">快速开始</a> · <a href="#版本演进">版本演进</a> · <a href="TECHNICAL_REPORT.zh-CN.pdf">技术报告（PDF）</a>
 </p>
 
 ## English
@@ -44,7 +44,7 @@ These four milestones trace the commits from December 18, 2026. Select a number 
 
 ### Roadmap
 
-Two proposed experiments from the [technical report](TECHNICAL_REPORT.md) guide future work.
+Two proposed experiments from the [technical report (PDF)](TECHNICAL_REPORT.pdf) guide future work.
 
 - **Evaluate evidence and grouping.** Ask two reviewers to assess whether quotations support claims and whether pairs of papers share a mechanism. Measure claim support and pairwise precision and recall.
 - **Test incremental grouping.** Compare the cost and quality of updating affected groups against recomputing the full overview after each batch.
@@ -134,7 +134,7 @@ To check a live integration, upload a text-based PDF, compare the cited passages
 
 ### 后续计划
 
-[技术报告](TECHNICAL_REPORT.zh-CN.md) 提出了两个待验证的方向。
+[技术报告（PDF）](TECHNICAL_REPORT.zh-CN.pdf) 提出了两个待验证的方向。
 
 - **评估引文和分组质量。** 由两位研究者独立判断引文是否支持主张、论文对是否共享核心机制，再统计证据支持率和分组的成对精确率、召回率。
 - **尝试增量分组。** 对比只更新受影响的分组与每批上传后重新计算全库概览，衡量两种方案的调用成本和分组质量。
